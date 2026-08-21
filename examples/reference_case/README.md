@@ -1,8 +1,8 @@
 # The reference_cases.
 
-We have shown the results for two different twist angles for the same filling $\nu=0.4*$number_of_sites and tunnleing strength $g_0=0.03$.
+We have shown the results for two different twist angles for the same filling $\nu=0.4$number_of_sites and tunnleing strength $g_0=0.03$.
 The $0\degree$ twist angle for those paramaters is a pure $d$-wave state whereas for the $36.87\degree$ twist angle is a d+id state.
-The calculations for the $0\degree$ cross the convergence threshold of $10^(-7)$ in 499 iterations wheras the $36.87\degree$ case cross es
+The calculations for the $0\degree$ cross the convergence threshold of $10^{-7}$ in 499 iterations wheras the $36.87\degree$ case crosses
 the convergence threshsold after 5266 iterations.
 
 ## Convergence
@@ -31,7 +31,7 @@ corresponding to each matrix element. We has discussed this in detail in our man
 
 <p align="center">
   <img src="0_twist/figures/gap_real_momentum.png" width="48%">
-  <img src="36.87_twist/figures/gap_real_realspace.png" width="48%">
+  <img src="36.87_twist/figures/gap_real_momentum.png" width="48%">
 </p>
 
 <p align="center">

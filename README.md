@@ -283,6 +283,8 @@ functions. The point group for the twisted square lattice system is $D_4$.
 | $B_1$ | $d_{x^2-y^2}$ | +1 | -1 | +1 | +1 | -1 | $x^2-y^2$ $(B_1^1)$, $xyz$ $(B_1^2)$ |
 | $B_2$ | $d_{xy}$ | +1 | -1 | +1 | -1 | +1 | $xy$ $(B_2^1)$, $z(x^2-y^2)$ $(B_2^2)$ |
 | $E$ | $p$ wave | +2 | 0 | -2 | 0 | 0 | $(x,y)$, $(xz,yz)$, $(xz^2,yz^2)$, $(xy^2,x^2y)$, $(x^3+y^3)$ |
+
+
 Since we dont project on all possible basis functions of an irreducible representation
 the magnitudes of the projection dont contain the full information of the dominant irrep
 and hence to make our calculations easier we work with relative coordinates between 
