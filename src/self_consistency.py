@@ -169,6 +169,7 @@ def self_consistency_iteration(
     negative_k_indices,
     T,
     num,
+    mixing=0.9,
 ):
     """
     Perform one full BdG self-consistency iteration.
@@ -202,6 +203,11 @@ def self_consistency_iteration(
 
     num : int
         Full BdG Hamiltonian dimension.
+    mixing: number between 0 and 1.
+            Determines the mixing of the current Order parameter
+            and the order paamater in previous iteration.
+            mixing*(old_gap)+(1-mixing)*new_gap.
+            uses 0.9 unless specified.
 
     Returns
     -------
@@ -279,7 +285,7 @@ def self_consistency_iteration(
             - H_bdg.conjugate().T
         )
 
-        if hermitian_norm > 1.0e-1:
+        if hermitian_norm > 1.0e-4:
             print(
                 hermitian_norm,
                 "not hermitian",
@@ -484,13 +490,11 @@ def self_consistency_iteration(
     gap_previous = gap.copy()
 
     # ========================================================
-    # 9:1 mixing
+    #  mixing
     # ========================================================
 
-    gap_new = (
-        9.0 * gap
-        + gap_updated / nk
-    ) / 10.0
+    gap_new = mixing * gap+(1-mixing)*gap_updated / nk
+    
 
     # ========================================================
     # k -> -k / transpose symmetrization

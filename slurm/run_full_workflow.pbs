@@ -1,0 +1,60 @@
+#!/bin/bash
+
+#SBATCH --account=hirschfeld
+#SBATCH --qos=hirschfeld
+#SBATCH --job-name=twisted_bdg
+
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=80gb
+#SBATCH --time=24:00:00
+
+#SBATCH --output=slurm_%N_%j_%x.out
+#SBATCH --error=slurm_%N_%j_%x.err
+
+
+# ============================================================
+# Environment
+# ============================================================
+
+module purge
+module load tensorflow/2.18
+
+#===============================================
+#The calculations used for the reference examples were run on
+#HiPerGator using the `tensorflow/2.18` module. The code itself does
+#not depend on TensorFlow; this module provides a compatible Python
+#environment containing the required numerical packages.
+#===============================================
+
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# ============================================================
+# Avoid IPython history database locking
+# ============================================================
+
+export IPYTHONDIR="${SLURM_TMPDIR:-/tmp}/ipython_${SLURM_JOB_ID}"
+
+mkdir -p "$IPYTHONDIR"
+
+# ============================================================
+# Repository paths
+# ============================================================
+
+REPO_ROOT="$SLURM_SUBMIT_DIR"
+EXAMPLE_DIR="$REPO_ROOT/examples"
+
+cd "$EXAMPLE_DIR" || exit 1
+
+# ============================================================
+# Execute complete workflow
+# ============================================================
+
+python -m nbconvert \
+    --to notebook \
+    --execute \
+    --inplace \
+    --ExecutePreprocessor.kernel_name=tensorflow218 \
+    --ExecutePreprocessor.timeout=-1 \
+    full_workflow.ipynb

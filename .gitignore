@@ -8,6 +8,10 @@ __pycache__/
 # Generated workflow output
 examples/results/
 
+# SLURM output files
+slurm_*.out
+slurm_*.err
+
 # OS / editor
 .DS_Store
 Thumbs.db

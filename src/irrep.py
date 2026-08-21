@@ -5,7 +5,7 @@ This module converts the momentum-space superconducting order
 parameter into a real-space relative-bond representation and
 projects those bonds onto symmetry basis functions.
 """
-
+from pathlib import Path
 import numpy as np
 import scipy.fft
 __all__ = [
@@ -840,9 +840,11 @@ def gauge_fix_projections(
 def print_irrep_projections(
     projections_gauge_fixed,
     threshold=1.0e-8,
+    save_path=None,
 ):
     """
-    Print gauge-fixed irrep projections.
+    Print gauge-fixed irrep projections and optionally
+    save them to a text file.
 
     Projections whose magnitude is below threshold are
     reported as zero.
@@ -855,17 +857,39 @@ def print_irrep_projections(
     threshold : float
         Values with magnitude below this threshold are
         treated as numerically zero.
+
+    save_path : str or Path or None
+        If provided, save the printed irrep projections
+        to this text file.
     """
 
-    print("Gauge-fixed irrep projections")
-    print("--------------------------------")
+    output_lines = []
+
+    def output(line=""):
+
+        print(line)
+
+        output_lines.append(
+            str(line)
+        )
+
+    output(
+        "Gauge-fixed irrep projections"
+    )
+
+    output(
+        "--------------------------------"
+    )
 
     for irrep_name, irrep_values in (
         projections_gauge_fixed.items()
     ):
 
-        print()
-        print(irrep_name)
+        output()
+
+        output(
+            irrep_name
+        )
 
         for basis_name, value in (
             irrep_values.items()
@@ -884,7 +908,7 @@ def print_irrep_projections(
                     < threshold
                 ] = 0.0
 
-                print(
+                output(
                     f"  {basis_name}: "
                     f"{cleaned}"
                 )
@@ -896,12 +920,34 @@ def print_irrep_projections(
                     np.abs(value)
                     < threshold
                 ):
+
                     value_to_print = 0.0j
 
                 else:
+
                     value_to_print = value
 
-                print(
+                output(
                     f"  {basis_name}: "
                     f"{value_to_print}"
                 )
+
+    # --------------------------------------------------------
+    # Optional text-file output
+    # --------------------------------------------------------
+
+    if save_path is not None:
+
+        save_path = Path(
+            save_path
+        )
+
+        save_path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        save_path.write_text(
+            "\n".join(output_lines)
+            + "\n"
+        )

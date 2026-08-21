@@ -1,0 +1,26 @@
+Gauge-fixed irrep projections
+--------------------------------
+
+A1
+  x2_plus_y2: 0j
+  z2: 0j
+
+A2
+  z: 0j
+  z3: 0j
+  z_x2_plus_y2: 0j
+
+B1
+  x2_minus_y2: (0.038573540677188586+0j)
+  xyz: 0j
+
+B2
+  xy: 0j
+  z_x2_minus_y2: 0j
+
+E
+  x_y: [0.+0.j 0.+0.j]
+  xz_yz: [0.+0.j 0.+0.j]
+  xz2_yz2: [0.+0.j 0.+0.j]
+  xy2_yx2: [0.+0.j 0.+0.j]
+  x3_y3: [0.+0.j 0.+0.j]
